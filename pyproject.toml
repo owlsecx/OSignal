@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osignal"
+version = "1.0"
+description = "Digital signature suite — RSA, ECDSA and Ed25519 key generation, signing and verification of text and files, PEM key import/export, key and certificate inspection, fingerprints and signature history, with a dark GUI"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ['signature', 'rsa', 'ecdsa', 'ed25519', 'signing', 'crypto', 'owlsec']
+classifiers = [
+    "Environment :: X11 Applications",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "cryptography",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OSignal = "osignal.entry_point:main"
+
+[tool.setuptools]
+packages = ["osignal"]

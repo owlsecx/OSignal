@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OSignal
+GenericName=Digital Signature Suite
+Comment=RSA/ECDSA/Ed25519 signatures, key management, cert inspection & offline self-test
+Exec=/usr/bin/OSignal
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OCipher;
+Keywords=signature;rsa;ecdsa;ed25519;signing;verify;crypto;osignal;
+StartupNotify=true
