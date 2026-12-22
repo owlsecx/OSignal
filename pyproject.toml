@@ -8,7 +8,7 @@ version = "1.0"
 description = "Digital signature suite — RSA, ECDSA and Ed25519 key generation, signing and verification of text and files, PEM key import/export, key and certificate inspection, fingerprints and signature history, with a dark GUI"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ['signature', 'rsa', 'ecdsa', 'ed25519', 'signing', 'crypto', 'owlsec']
 classifiers = [
