@@ -1,6 +1,7 @@
 
 
 from .deps import HAVE_CRYPTO, tk
+from .constants import VERSION
 from .engine import SignalEngine
 from .gui import OSignalGUI
 
@@ -51,11 +52,22 @@ def main():
     import sys
     if "--self-test" in sys.argv:
         raise SystemExit(action_self_test())
+    _cli_flags = {"--gen-key", "--sign", "--verify"}
+    if any(a in _cli_flags for a in sys.argv[1:]):
+        from .cli import run_cli
+        raise SystemExit(run_cli(sys.argv[1:]))
+    if "--version" in sys.argv:
+        print(f"OSignal v{VERSION} — owlsec.org")
+        return
     if "--help" in sys.argv or "-h" in sys.argv:
         print("OSignal — Digital Signature Suite")
-        print("  (no args)     launch GUI")
-        print("  --self-test   offline crypto round-trip sandbox")
-        print("  -h, --help    this help")
+        print("  (no args)             launch GUI")
+        print("  --gen-key TYPE        generate a keypair (RSA-2048 | ECDSA P-256 | Ed25519)")
+        print("  --sign --key P --in F  sign a file (writes F.sig)")
+        print("  --verify --pub P --in F --sig S   verify a signature")
+        print("  --self-test           offline crypto round-trip sandbox")
+        print("  --version             show version")
+        print("  -h, --help            this help")
         return
     if not HAVE_CRYPTO:
         print("⚠  'cryptography' library not found.")
@@ -63,5 +75,10 @@ def main():
     # Patch askstring for verify_text
     import tkinter.simpledialog as _sd
     tk.simpledialog = _sd
-    app = OSignalGUI()
-    app.mainloop()
+    try:
+        app = OSignalGUI()
+        app.mainloop()
+    except tk.TclError as ex:
+        print(f"[✘] OSignal GUI needs a graphical display: {ex}", file=sys.stderr)
+        print("    Use --help to see the command-line options.", file=sys.stderr)
+        raise SystemExit(1)

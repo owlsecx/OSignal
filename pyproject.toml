@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "osignal"
-version = "1.0"
+version = "2.0.0"
 description = "Digital signature suite — RSA, ECDSA and Ed25519 key generation, signing and verification of text and files, PEM key import/export, key and certificate inspection, fingerprints and signature history, with a dark GUI"
 readme = "README.md"
 requires-python = ">=3.8"

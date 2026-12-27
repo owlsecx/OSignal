@@ -6,7 +6,7 @@
 #              certificate inspection, and signature audit
 #  Developer : khaled.s.haddad
 #  Website   : owlsec.org
-#  Version   : v1.0
+#  Version   : 2.0.0
 #  Year      : 2026
 # ============================================================
 #
