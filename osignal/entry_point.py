@@ -70,11 +70,11 @@ def main():
     if not HAVE_CRYPTO:
         print("⚠  'cryptography' library not found.")
         print("   Install with:  pip install cryptography\n")
-    # Patch askstring for verify_text
-    import tkinter.simpledialog as _sd
-    tk.simpledialog = _sd
     try:
         import tkinter
+        # Patch askstring for verify_text
+        import tkinter.simpledialog as _sd
+        tk.simpledialog = _sd
         from .gui import OSignalGUI
     except ImportError as e:
         raise SystemExit(f'OSignal: cannot open the window, tkinter/X11 libraries are required ({e})')
