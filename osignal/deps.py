@@ -1,5 +1,12 @@
-import tkinter as tk
-from tkinter import ttk, scrolledtext, filedialog, messagebox
+try:
+    import tkinter as tk
+    from tkinter import ttk, scrolledtext, filedialog, messagebox
+except ImportError:
+    tk = None
+    ttk = None
+    scrolledtext = None
+    filedialog = None
+    messagebox = None
 import os, json, base64, hashlib, threading, time
 from datetime import datetime
 from pathlib import Path

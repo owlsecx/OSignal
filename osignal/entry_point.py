@@ -3,8 +3,6 @@
 from .deps import HAVE_CRYPTO, tk
 from .constants import VERSION
 from .engine import SignalEngine
-from .gui import OSignalGUI
-
 # ═══════════════════════════════════════════════════════════════
 #  ENTRY POINT
 # ═══════════════════════════════════════════════════════════════
@@ -76,9 +74,14 @@ def main():
     import tkinter.simpledialog as _sd
     tk.simpledialog = _sd
     try:
+        import tkinter
+        from .gui import OSignalGUI
+    except ImportError as e:
+        raise SystemExit(f'OSignal: cannot open the window, tkinter/X11 libraries are required ({e})')
+    try:
         app = OSignalGUI()
         app.mainloop()
-    except tk.TclError as ex:
+    except tkinter.TclError as ex:
         print(f"[✘] OSignal GUI needs a graphical display: {ex}", file=sys.stderr)
         print("    Use --help to see the command-line options.", file=sys.stderr)
         raise SystemExit(1)

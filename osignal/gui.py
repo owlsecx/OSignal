@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 
 from .deps import Dict, Ed25519PrivateKey, Ed25519PublicKey, EllipticCurvePrivateKey, EllipticCurvePublicKey, HAVE_CRYPTO, List, Optional, Path, RSAPrivateKey, RSAPublicKey, base64, datetime, filedialog, hashlib, json, messagebox, scrolledtext, threading, time, tk, ttk
